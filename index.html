@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emilly | 個人介紹</title>
+    <style>
+        /* 基礎樣式 */
+        :root {
+            --pink: #f8c0c8;
+            --dark-pink: #e58e9d;
+            --bg: #fffafb;
+        }
+
+        body {
+            font-family: "Microsoft JhengHei", "PingFang TC", sans-serif;
+            background-color: var(--bg);
+            color: #4a4a4a;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* 導航欄 */
+        nav {
+            width: 100%;
+            padding: 20px;
+            display: flex;
+            justify-content: flex-end;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .lang-btn {
+            background: white;
+            border: 1px solid var(--pink);
+            color: var(--dark-pink);
+            padding: 5px 15px;
+            margin-left: 10px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .lang-btn.active {
+            background: var(--pink);
+            color: white;
+        }
+
+        /* 個人主卡片 */
+        .container {
+            max-width: 650px;
+            width: 90%;
+            background: white;
+            margin: 40px 0;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(229, 142, 157, 0.2);
+            text-align: center;
+        }
+
+        .profile-img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 8px solid var(--bg);
+            object-fit: cover;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        h1 { color: var(--dark-pink); margin: 20px 0 10px; }
+        .tag { color: #888; margin-bottom: 20px; font-weight: bold; }
+        p { line-height: 1.8; text-align: left; }
+
+        /* 興趣介紹區塊 (粉色框框) */
+        .intro-box {
+            background-color: #fff0f2;
+            padding: 15px 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border-left: 5px solid var(--pink);
+            text-align: left;
+        }
+
+        /* 照片牆標題 */
+        .photo-title {
+            margin-top: 40px;
+            color: var(--dark-pink);
+            border-bottom: 2px solid #fff0f2;
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+
+        /* 照片牆格線 */
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .photo-item {
+            width: 100%;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            background-color: #f0f0f0;
+        }
+
+        .photo-item img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .photo-item img:hover {
+            transform: scale(1.08);
+        }
+
+        /* 語言顯示邏輯：預設隱藏英日文 */
+        .content-en, .content-ja { display: none; }
+
+        /* 技能標籤 */
+        .skills { margin: 25px 0; display: flex; flex-wrap: wrap; justify-content: center; }
+        .skill-item {
+            background: #fff0f2;
+            color: var(--dark-pink);
+            padding: 5px 15px;
+            margin: 5px;
+            border-radius: 10px;
+            font-size: 14px;
+        }
+
+        /* 電腦版調整照片為三欄 */
+        @media (min-width: 600px) {
+            .photo-grid { grid-template-columns: repeat(3, 1fr); }
+            .photo-item img { height: 200px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <button class="lang-btn active" onclick="showLang('zh', this)">繁中</button>
+        <button class="lang-btn" onclick="showLang('en', this)">EN</button>
+        <button class="lang-btn" onclick="showLang('ja', this)">JP</button>
+    </nav>
+
+    <div class="container">
+        <img src="profile.jpg" alt="Emilly" class="profile-img" onerror="this.src='https://via.placeholder.com/200/f8c0c8/ffffff?text=Emilly'">
+        
+        <div id="content-zh" class="content-zh">
+            <h1>你好，我是 Emilly</h1>
+            <div class="tag">臺北市立復興高中 | AI 資安學程</div>
+            <p>目前就讀於台北市立復興高中的 AI 資安學程。我對人工智慧與網絡安全充滿熱情，希望能透過科技創造更安全、更美好的未來。</p>
+            
+            <div class="intro-box">
+                <p>🎀 <strong>興趣與愛好：</strong><br>
+                我是一個超資深的 <strong>Hello Kitty</strong> 控！平常最喜歡的事情就是 <strong>追劇</strong> 和 <strong>逛街</strong>。我非常喜歡日本，總覺得在那裡旅遊是一件很幸福的事。</p>
+            </div>
+        </div>
+
+        <div id="content-en" class="content-en">
+            <h1>Hi, I'm Emilly</h1>
+            <div class="tag">Fuxing Senior High School | AI & Security</div>
+            <p>I am a student specializing in AI and Cybersecurity. I'm passionate about tech and dedicated to building a safer digital future.</p>
+            
+            <div class="intro-box">
+                <p>🎀 <strong>Interests & Hobbies:</strong><br>
+                I am a huge <strong>Hello Kitty</strong> fan! My favorite things to do are <strong>watching dramas</strong> and <strong>shopping</strong>. I really love Japan and traveling there makes me feel so happy.</p>
+            </div>
+        </div>
+
+        <div id="content-ja" class="content-ja">
+            <h1>こんにちは、エミリーです</h1>
+            <div class="tag">台北市立復興高校 | AI・情報セキュリティ課程</div>
+            <p>AIと情報セキュリティを専攻している高校生です。テクノロジーを通じて、より安全でより良い未来を創ることに情熱を注いでいます。</p>
+            
+            <div class="intro-box">
+                <p>🎀 <strong>趣味と嗜好：</strong><br>
+                私は重度の<strong>ハローキティ</strong>好きです！普段は<strong>ドラマ鑑賞</strong>や<strong>ショッピング</strong>を楽しんでいます。日本が大好きで、日本を旅行するといつも幸せな気持ちになります。</p>
+            </div>
+        </div>
+
+        <div class="skills">
+            <div class="skill-item">Python</div>
+            <div class="skill-item">Cyber Security</div>
+            <div class="skill-item">Hello Kitty Fan</div>
+            <div class="skill-item">Drama & Shopping</div>
+            <div class="skill-item">Tokyo Travel</div>
+        </div>
+
+        <h3 class="photo-title">🇯🇵 2023 夏．東京七日遊</h3>
+        <p style="font-size: 14px; color: #999; text-align: center; margin-bottom: 20px;">Memories in Tokyo, Summer 2023</p>
+        
+        <div class="photo-grid">
+            <div class="photo-item"><img src="S__150372360_0.jpg" alt="Tokyo Disneyland"></div>
+            <div class="photo-item"><img src="S__150372361_0.jpg" alt="Disney 40th Anniversary"></div>
+            <div class="photo-item"><img src="S__150372363_0.jpg" alt="Asakusa Temple"></div>
+            <div class="photo-item"><img src="S__150372365_0.jpg" alt="Sanrio World Ginza"></div>
+            <div class="photo-item"><img src="S__150372364_0.jpg" alt="Ginza Street"></div>
+            <div class="photo-item"><img src="S__150372362_0.jpg" alt="Ginza Station"></div>
+        </div>
+    </div>
+
+    <script>
+        function showLang(lang, btn) {
+            // 先隱藏所有語言區塊
+            document.querySelector('.content-zh').style.display = 'none';
+            document.querySelector('.content-en').style.display = 'none';
+            document.querySelector('.content-ja').style.display = 'none';
+
+            // 顯示被選擇的語言區塊
+            document.querySelector('.content-' + lang).style.display = 'block';
+
+            // 切換按鈕的 active 狀態
+            document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        }
+    </script>
+</body>
+</html>
